@@ -190,18 +190,6 @@
       ]
     },
     {
-      "title": "Ekinci",
-      "text": {
-        "en": "My graduation project, advised by Abdullah Talha Kabakuş: an application for farmers. Details coming soon.",
-        "tr": "Abdullah Talha Kabakuş danışmanlığındaki bitirme projem: çiftçiler için bir uygulama. Detaylar yakında."
-      },
-      "tags": [],
-      "status": {
-        "en": "in progress",
-        "tr": "devam ediyor"
-      }
-    },
-    {
       "title": "Orwion",
       "text": {
         "en": "An application we built from scratch in the hotel's IT department; I completed its infrastructure. Details coming soon.",
