@@ -1,9 +1,9 @@
 {
-  "_help": "Content of /pages/ekinci.html (Ekinci capstone project docs). Any text can be a plain string or { \"en\": \"...\", \"tr\": \"...\" }. Roadmap task status: done | doing | todo (date = day it was finished, YYYY-MM-DD). Progress log: one entry per working day, newest last; 'items' are shown when the day is expanded.",
+  "_help": "Content of /pages/ekinci.html (Toprava capstone project docs). Any text can be a plain string or { \"en\": \"...\", \"tr\": \"...\" }. Roadmap task status: done | doing | todo (date = day it was finished, YYYY-MM-DD). Progress log: one entry per working day, newest last; 'items' are shown when the day is expanded.",
   "updated": "2026-11-17",
   "hero": {
     "eyebrow": { "en": "Computer Engineering · Capstone project · 2026", "tr": "Bilgisayar Mühendisliği · Bitirme projesi · 2026" },
-    "title": "Ekinci",
+    "title": "Toprava",
     "team": { "en": "Built by Burçin Işık and Arefa", "tr": "Geliştirenler: Burçin Işık ve Arefa" },
     "links": [
       { "label": { "en": "Source code", "tr": "Kaynak kod" }, "href": "https://github.com/iskburcin/agriculture-management-app", "icon": "fa-brands fa-github" }
@@ -13,8 +13,8 @@
       "tr": "Akıllı Ekim Planlama ve Tarımsal Çeşitlilik Artırma Sistemi"
     },
     "intro": {
-      "en": "Ekinci helps farmers decide what to plant, when, where and how much. It brings soil, climate, planting history, regional planting density and market supply-demand together in one place, and answers through a mobile app, a web panel and an AI assistant that speaks Turkish.",
-      "tr": "Ekinci, çiftçinin ne ekeceğine, ne zaman, nereye ve ne kadar ekeceğine karar vermesine yardım eder. Toprak, iklim, ekim geçmişi, bölgesel ekim yoğunluğu ve pazardaki arz-talep verisini tek bir yerde birleştirir; bunu bir mobil uygulama, bir web paneli ve Türkçe konuşan bir yapay zekâ asistanıyla sunar."
+      "en": "Toprava helps farmers decide what to plant, when, where and how much. It brings soil, climate, planting history, regional planting density and market supply-demand together in one place, and answers through a mobile app, a web panel and an AI assistant that speaks Turkish.",
+      "tr": "Toprava, çiftçinin ne ekeceğine, ne zaman, nereye ve ne kadar ekeceğine karar vermesine yardım eder. Toprak, iklim, ekim geçmişi, bölgesel ekim yoğunluğu ve pazardaki arz-talep verisini tek bir yerde birleştirir; bunu bir mobil uygulama, bir web paneli ve Türkçe konuşan bir yapay zekâ asistanıyla sunar."
     },
     "chips": [
       { "en": "Flutter mobile app", "tr": "Flutter mobil uygulama" },
@@ -60,16 +60,16 @@
         "icon": "fa-solid fa-layer-group",
         "title": { "en": "Scattered data", "tr": "Dağınık veri" },
         "text": {
-          "en": "Farmer and parcel records (ÇKS), weather (MGM), production statistics (TÜİK), wholesale prices (HKS) and land registry (TKGM) all live in separate systems. Ekinci's goal is to bring them together at district and parcel level.",
-          "tr": "Çiftçi ve parsel kayıtları (ÇKS), meteoroloji (MGM), üretim istatistikleri (TÜİK), hal fiyatları (HKS) ve tapu-parsel bilgisi (TKGM) ayrı sistemlerde duruyor. Ekinci'nin hedefi bunları ilçe ve parsel düzeyinde bir araya getirmek."
+          "en": "Farmer and parcel records (ÇKS), weather (MGM), production statistics (TÜİK), wholesale prices (HKS) and land registry (TKGM) all live in separate systems. Toprava's goal is to bring them together at district and parcel level.",
+          "tr": "Çiftçi ve parsel kayıtları (ÇKS), meteoroloji (MGM), üretim istatistikleri (TÜİK), hal fiyatları (HKS) ve tapu-parsel bilgisi (TKGM) ayrı sistemlerde duruyor. Toprava'nın hedefi bunları ilçe ve parsel düzeyinde bir araya getirmek."
         }
       },
       {
         "icon": "fa-solid fa-seedling",
         "title": { "en": "Crop diversity", "tr": "Ürün çeşitliliği" },
         "text": {
-          "en": "Recommending the same 'profitable' crop to everyone defeats itself. Ekinci limits how much area it recommends for each crop in each district, so the next farmer gets a different suggestion and the region's crop mix stays balanced.",
-          "tr": "Herkese aynı 'kârlı' ürünü önermek kendi kendini bozar. Ekinci her ilçe ve ürün için önerilebilecek alanı sınırlar; kapasite doldukça sıradaki çiftçiye başka bir ürün önerilir, böylece bölgenin ürün deseni dengede kalır."
+          "en": "Recommending the same 'profitable' crop to everyone defeats itself. Toprava limits how much area it recommends for each crop in each district, so the next farmer gets a different suggestion and the region's crop mix stays balanced.",
+          "tr": "Herkese aynı 'kârlı' ürünü önermek kendi kendini bozar. Toprava her ilçe ve ürün için önerilebilecek alanı sınırlar; kapasite doldukça sıradaki çiftçiye başka bir ürün önerilir, böylece bölgenin ürün deseni dengede kalır."
         }
       },
       {
@@ -84,8 +84,8 @@
         "icon": "fa-solid fa-user-tie",
         "title": { "en": "Expertise that scales", "tr": "Uzmanlığı yaygınlaştırmak" },
         "text": {
-          "en": "An agricultural engineer cannot visit every field. Ekinci gives engineers a panel with the farmers and soil reports of their region, and gives farmers an assistant that is available at any hour, in Turkish.",
-          "tr": "Bir ziraat mühendisi her tarlayı ziyaret edemez. Ekinci, mühendise bölgesindeki çiftçileri ve toprak raporlarını gösteren bir panel; çiftçiye de günün her saatinde Türkçe cevap veren bir asistan sunar."
+          "en": "An agricultural engineer cannot visit every field. Toprava gives engineers a panel with the farmers and soil reports of their region, and gives farmers an assistant that is available at any hour, in Turkish.",
+          "tr": "Bir ziraat mühendisi her tarlayı ziyaret edemez. Toprava, mühendise bölgesindeki çiftçileri ve toprak raporlarını gösteren bir panel; çiftçiye de günün her saatinde Türkçe cevap veren bir asistan sunar."
         }
       },
       {

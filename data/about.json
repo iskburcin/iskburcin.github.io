@@ -100,14 +100,14 @@
   ],
   "projects": [
     {
-      "title": "Ekinci",
+      "title": "Toprava",
       "status": {
         "en": "In progress",
         "tr": "Devam ediyor"
       },
       "text": {
-        "en": "Our Computer Engineering capstone project: an AI-assisted planting planning platform that helps farmers in Türkiye decide what to plant, when and how much, with a Flutter app, a Next.js panel, an Express API and a local LLM.",
-        "tr": "Bilgisayar Mühendisliği bitirme projemiz: Türkiye'deki çiftçilerin ne, ne zaman ve ne kadar ekeceğine karar vermesine yardım eden; Flutter uygulaması, Next.js paneli, Express API ve yerel LLM'den oluşan yapay zekâ destekli bir ekim planlama platformu."
+        "en": "Our Computer Engineering capstone project, advised by Abdullah Talha Kabakuş: an AI-assisted planting planning platform that helps farmers in Türkiye decide what to plant, when and how much, with a Flutter app, a Next.js panel, an Express API and a local LLM.",
+        "tr": "Abdullah Talha Kabakuş danışmanlığındaki Bilgisayar Mühendisliği bitirme projemiz: Türkiye'deki çiftçilerin ne, ne zaman ve ne kadar ekeceğine karar vermesine yardım eden; Flutter uygulaması, Next.js paneli, Express API ve yerel LLM'den oluşan yapay zekâ destekli bir ekim planlama platformu."
       },
       "tags": [
         "Flutter",
@@ -465,8 +465,8 @@
           "tr": "Güçlü bitirmek, kendi ürünlerimi geliştirmek"
         },
         "text": {
-          "en": "Graduate, then keep developing Ekinci and Nefora on my own until real people use them every day. Agriculture deserves good software, and Ekinci is my first step there. I'll share what I learn on the way on this blog.",
-          "tr": "Mezun olmak, ardından Ekinci ve Nefora'yı kendi çapımda, insanların her gün kullandığı ürünlere dönüşene kadar geliştirmek. Tarım iyi yazılımı hak ediyor ve Ekinci bu alandaki ilk adımım. Yolda öğrendiklerimi bu blogda paylaşacağım."
+          "en": "Graduate, then keep developing Toprava and Nefora on my own until real people use them every day. Agriculture deserves good software, and Toprava is my first step there. I'll share what I learn on the way on this blog.",
+          "tr": "Mezun olmak, ardından Toprava ve Nefora'yı kendi çapımda, insanların her gün kullandığı ürünlere dönüşene kadar geliştirmek. Tarım iyi yazılımı hak ediyor ve Toprava bu alandaki ilk adımım. Yolda öğrendiklerimi bu blogda paylaşacağım."
         }
       },
       {
