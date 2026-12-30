@@ -1,6 +1,6 @@
 {
   "_help": "Content of /pages/ekinci.html (Toprava capstone project docs). Any text can be a plain string or { \"en\": \"...\", \"tr\": \"...\" }. Roadmap task status: done | doing | todo (date = day it was finished, YYYY-MM-DD). Progress log: one entry per working day, newest last; 'items' are shown when the day is expanded.",
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "hero": {
     "eyebrow": { "en": "Computer Engineering · Capstone project · 2026", "tr": "Bilgisayar Mühendisliği · Bitirme projesi · 2026" },
     "title": "Toprava",
@@ -13,20 +13,21 @@
       "tr": "Akıllı Ekim Planlama ve Tarımsal Çeşitlilik Artırma Sistemi"
     },
     "intro": {
-      "en": "Toprava helps farmers decide what to plant, when, where and how much. It brings soil, climate, planting history, regional planting density and market supply-demand together in one place, and answers through a mobile app, a web panel and an AI assistant that speaks Turkish.",
-      "tr": "Toprava, çiftçinin ne ekeceğine, ne zaman, nereye ve ne kadar ekeceğine karar vermesine yardım eder. Toprak, iklim, ekim geçmişi, bölgesel ekim yoğunluğu ve pazardaki arz-talep verisini tek bir yerde birleştirir; bunu bir mobil uygulama, bir web paneli ve Türkçe konuşan bir yapay zekâ asistanıyla sunar."
+      "en": "Toprava helps farmers decide what to plant, when, where and how much. It brings soil, climate, planting history, regional planting density and market supply-demand together in one place, and answers through a mobile app, a web panel and an AI assistant that speaks Turkish and shows the exact passage of the official document behind its answer.",
+      "tr": "Toprava, çiftçinin ne ekeceğine, ne zaman, nereye ve ne kadar ekeceğine karar vermesine yardım eder. Toprak, iklim, ekim geçmişi, bölgesel ekim yoğunluğu ve pazardaki arz-talep verisini tek bir yerde birleştirir; bunu bir mobil uygulama, bir web paneli ve Türkçe konuşan, cevabının dayandığı resmî belgedeki bölümü gösteren bir yapay zekâ asistanıyla sunar."
     },
     "chips": [
       { "en": "Flutter mobile app", "tr": "Flutter mobil uygulama" },
       { "en": "Next.js web panel", "tr": "Next.js web paneli" },
       { "en": "Express + Prisma API", "tr": "Express + Prisma API" },
-      { "en": "FastAPI + local LLM (Ollama)", "tr": "FastAPI + yerel LLM (Ollama)" },
+      { "en": "FastAPI + local or hosted LLMs", "tr": "FastAPI + yerel ya da bulut LLM" },
+      { "en": "Answers with cited sources", "tr": "Kaynak gösteren cevaplar" },
       { "en": "PostgreSQL + pgvector", "tr": "PostgreSQL + pgvector" },
       { "en": "Docker", "tr": "Docker" }
     ],
     "stats": [
       { "value": "5", "label": { "en": "layers, one monorepo", "tr": "katman, tek monorepo" } },
-      { "value": "920+", "label": { "en": "automated tests", "tr": "otomatik test" } },
+      { "value": "1650+", "label": { "en": "automated tests", "tr": "otomatik test" } },
       { "value": "%100", "label": { "en": "test coverage in every layer", "tr": "her katmanda test kapsamı" } },
       { "value": "TR · EN", "label": { "en": "every screen in two languages", "tr": "her ekran iki dilde" } }
     ]
@@ -105,8 +106,8 @@
       "tr": "Bu çiftçi, bu ilçede, bu sezonda; HANGİ ürünü (ilk 3), NE ZAMAN, NEREDE (hangi parsel), NE KADAR alana ve HANGİ pazar için ekmeli?"
     },
     "intro": {
-      "en": "This is the question the whole platform is built around. Scope: crop production only (no livestock, fisheries or forestry). The analysis unit is the district, the recommendation unit is the parcel. The first pilot is planned in Karacabey (Bursa), with Alanya (Antalya) as the second.",
-      "tr": "Bütün platform bu sorunun etrafında kuruldu. Kapsam yalnızca bitkisel üretim (hayvancılık, su ürünleri ve ormancılık kapsam dışı). Analiz birimi ilçe, öneri birimi parsel/tarla. İlk pilotun Karacabey'de (Bursa), ikincisinin Alanya'da (Antalya) yapılması planlanıyor."
+      "en": "This is the question the whole platform is built around. Scope: crop production only (no livestock, fisheries or forestry). The analysis unit is the district, the recommendation unit is the parcel. The pilot regions are Karacabey (Bursa), Alanya (Antalya) and Konuralp (Düzce).",
+      "tr": "Bütün platform bu sorunun etrafında kuruldu. Kapsam yalnızca bitkisel üretim (hayvancılık, su ürünleri ve ormancılık kapsam dışı). Analiz birimi ilçe, öneri birimi parsel/tarla. Pilot bölgeler Karacabey (Bursa), Alanya (Antalya) ve Konuralp (Düzce)."
     },
     "users": [
       {
@@ -122,7 +123,7 @@
       {
         "icon": "fa-solid fa-user-shield",
         "title": { "en": "Administrator", "tr": "Yönetici" },
-        "text": { "en": "Manages users and roles, regions and the audit log; sees platform-wide statistics.", "tr": "Kullanıcıları, rolleri, bölgeleri ve denetim kaydını yönetir; platform genelindeki istatistikleri görür." }
+        "text": { "en": "Manages users and roles, regions, AI models and knowledge bases; approves new documents and follows costs and the audit log.", "tr": "Kullanıcıları, rolleri, bölgeleri, yapay zekâ modellerini ve bilgi bankalarını yönetir; yeni belgeleri onaylar, maliyeti ve denetim kaydını izler." }
       },
       {
         "icon": "fa-solid fa-users",
@@ -139,14 +140,14 @@
   "how": {
     "title": { "en": "How it works", "tr": "Nasıl çalışır?" },
     "intro": {
-      "en": "Every request goes through the backend: clients never talk to the AI model directly. The backend checks identity, consent and rate limits, then calls the AI service, which runs a local language model and tools that read the farmer's own data.",
-      "tr": "Her istek backend üzerinden geçer; istemciler yapay zekâ modeliyle doğrudan konuşmaz. Backend kimliği, KVKK onayını ve istek sınırlarını kontrol eder, sonra yapay zekâ servisini çağırır; bu servis yerel bir dil modelini ve çiftçinin kendi verisini okuyan araçları çalıştırır."
+      "en": "Every request goes through the backend: clients never talk to the AI model directly. The backend checks identity, consent and rate limits, searches the knowledge base for matching passages of official documents, then calls the AI service. The model can run locally or come from a hosted provider; the administrator chooses.",
+      "tr": "Her istek backend üzerinden geçer; istemciler yapay zekâ modeliyle doğrudan konuşmaz. Backend kimliği, KVKK onayını ve istek sınırlarını kontrol eder, bilgi bankasında soruyla eşleşen resmî belge bölümlerini arar, sonra yapay zekâ servisini çağırır. Model yerelde çalışabilir ya da bir bulut sağlayıcısından gelebilir; bunu yönetici seçer."
     },
     "flow": [
       { "icon": "fa-solid fa-mobile-screen", "title": { "en": "Mobile app / web panel", "tr": "Mobil uygulama / web paneli" }, "text": { "en": "Flutter · Next.js", "tr": "Flutter · Next.js" } },
       { "icon": "fa-solid fa-server", "title": { "en": "Backend API", "tr": "Backend API" }, "text": { "en": "auth, consent, validation, audit", "tr": "kimlik, onay, doğrulama, denetim" } },
-      { "icon": "fa-solid fa-brain", "title": { "en": "AI service", "tr": "Yapay zekâ servisi" }, "text": { "en": "agent + tools + OCR", "tr": "ajan + araçlar + OCR" } },
-      { "icon": "fa-solid fa-microchip", "title": { "en": "Local LLM", "tr": "Yerel LLM" }, "text": { "en": "Ollama · qwen2.5", "tr": "Ollama · qwen2.5" } },
+      { "icon": "fa-solid fa-brain", "title": { "en": "AI service", "tr": "Yapay zekâ servisi" }, "text": { "en": "agents + RAG + OCR + collector", "tr": "ajanlar + RAG + OCR + veri toplama" } },
+      { "icon": "fa-solid fa-microchip", "title": { "en": "Language model", "tr": "Dil modeli" }, "text": { "en": "Ollama · Gemini · Claude · OpenAI-compatible", "tr": "Ollama · Gemini · Claude · OpenAI uyumlu" } },
       { "icon": "fa-solid fa-database", "title": { "en": "PostgreSQL + pgvector", "tr": "PostgreSQL + pgvector" }, "text": { "en": "data + embeddings", "tr": "veri + vektörler" } }
     ],
     "steps": [
@@ -216,20 +217,20 @@
       {
         "icon": "fa-solid fa-brain",
         "title": { "en": "AI service", "tr": "Yapay zekâ servisi" },
-        "items": ["Python 3.12", "FastAPI", "Ollama", "qwen2.5:14b", "tool calling", "pgvector", "Tesseract OCR", "httpx", "pydantic", "pytest"],
-        "note": { "en": "A tool-calling agent that reads the farmer's fields, soil data and documents; answers stay in the user's language.", "tr": "Çiftçinin tarlalarını, toprak verisini ve belgelerini okuyan araç kullanan bir ajan; cevaplar kullanıcının dilinde kalır." }
+        "items": ["Python 3.12", "FastAPI", "Ollama", "Gemini", "Claude", "OpenRouter preset", "RAG", "EmbeddingGemma", "tool calling", "pgvector", "Tesseract OCR", "pypdfium2", "httpx", "pydantic", "pytest"],
+        "note": { "en": "Several assistants with their own model and knowledge bases. Finds and marks the cited passage on the page, reads public websites for the collector agents and falls back to another Gemini model when one is busy.", "tr": "Her birinin kendi modeli ve bilgi bankaları olan asistanlar. Kaynak gösterilen bölümü sayfada bulup işaretler, veri toplayan ajanlar için açık web sitelerini okur, Gemini modeli yoğunsa yedek modele geçer." }
       },
       {
         "icon": "fa-solid fa-database",
         "title": { "en": "Data", "tr": "Veri" },
-        "items": ["PostgreSQL 16", "pgvector", "Prisma migrations", "Zod contracts (packages/shared)", "daily pg_dump backups"],
+        "items": ["PostgreSQL 16", "pgvector", "Prisma migrations", "Zod contracts (packages/shared)", "daily pg_dump backups", "AES-256-GCM encrypted documents"],
         "note": { "en": "Shared TypeScript contracts keep the backend and web in sync; the mobile app mirrors them in Dart.", "tr": "Ortak TypeScript sözleşmeleri backend ile webi uyumlu tutar; mobil uygulama bunları Dart'ta aynalar." }
       },
       {
         "icon": "fa-brands fa-docker",
         "title": { "en": "DevOps", "tr": "DevOps" },
-        "items": ["Docker Compose (watch)", "GitHub Actions", "Mailpit", "hot reload in every service", "per-service npm scripts"],
-        "note": { "en": "npm run dev starts every service with hot reload; one command restarts a single service.", "tr": "npm run dev tüm servisleri sıcak yeniden yükleme ile başlatır; tek bir servis tek komutla yeniden başlatılır." }
+        "items": ["Docker Compose (watch)", "GitHub Actions", "Mailpit", "ClamAV virus scanning", "hot reload in every service", "per-service npm scripts", "setup and move scripts"],
+        "note": { "en": "npm run dev starts every service with hot reload; two commands move an installation to another computer.", "tr": "npm run dev tüm servisleri sıcak yeniden yükleme ile başlatır; iki komut bir kurulumu başka bir bilgisayara taşır." }
       }
     ]
   },
@@ -244,9 +245,10 @@
         "steps": [
           { "title": { "en": "Sign up or sign in", "tr": "Kayıt ol ya da giriş yap" }, "text": { "en": "Continue with Google, or create an account with e-mail and password. The e-mail is checked while you type and the password strength is shown live. Forgot your password? A 6-digit code is e-mailed to you.", "tr": "Google ile devam et ya da e-posta ve şifreyle hesap aç. E-posta sen yazarken kontrol edilir, şifre gücü anlık gösterilir. Şifreni mi unuttun? E-postana 6 haneli bir kod gelir." } },
           { "title": { "en": "Complete your account", "tr": "Hesabını tamamla" }, "text": { "en": "Name, phone (+90…), province and district from a list, KVKK consent and optionally your first field. You can skip and finish later; the app never locks you out.", "tr": "Ad, telefon (+90…), listeden il ve ilçe, KVKK onayı ve istersen ilk tarlan. Atlayıp sonra tamamlayabilirsin; uygulama seni hiçbir zaman dışarıda bırakmaz." } },
-          { "title": { "en": "Dashboard", "tr": "Pano" }, "text": { "en": "Weather at your location, sample crop recommendations and the regional crop distribution, plus prompts for anything still missing.", "tr": "Konumundaki hava durumu, örnek ürün önerileri ve bölgesel ürün dağılımı; eksik bir şey varsa onu tamamlaman için kartlar." } },
+          { "title": { "en": "Dashboard", "tr": "Pano" }, "text": { "en": "Weather and frost risk for your fields, results of the pilot regions, sample crop suggestions, your latest conversations and notifications.", "tr": "Tarlalarının hava durumu ve don riski, pilot bölge sonuçları, örnek ürün önerileri, son sohbetlerin ve bildirimlerin." } },
           { "title": { "en": "Fields and documents", "tr": "Tarlalar ve belgeler" }, "text": { "en": "Add fields (area in decares, irrigation, location). Upload a soil analysis or land title as PDF or photo; it is read and summarised automatically.", "tr": "Tarla ekle (dekar cinsinden alan, sulama, konum). Toprak analizi ya da tapu belgesini PDF veya fotoğraf olarak yükle; otomatik okunur ve özetlenir." } },
-          { "title": { "en": "Ask the assistant", "tr": "Asistana sor" }, "text": { "en": "Ask in Turkish or English, attach up to three of your documents, pick the model. Conversations are saved; if you leave while an answer is coming, the progress shows again when you return.", "tr": "Türkçe ya da İngilizce sor, en fazla üç belgeni ekle, modeli seç. Sohbetler kaydedilir; cevap gelirken başka ekrana geçersen döndüğünde ilerleme yeniden görünür." } },
+          { "title": { "en": "Weather", "tr": "Hava durumu" }, "text": { "en": "Current conditions, the next 48 hours and 7 days for a field, your location or a city, with soil values and frost risk. You can ask the assistant about the forecast.", "tr": "Bir tarla, konumun ya da bir şehir için anlık durum, 48 saatlik ve 7 günlük tahmin, toprak değerleri ve don riski. Tahmini asistana da sorabilirsin." } },
+          { "title": { "en": "Ask the assistant", "tr": "Asistana sor" }, "text": { "en": "Ask in Turkish or English, attach up to three of your documents, pick the assistant. Open the sources under an answer to see the passage marked on the page of the document. Conversations are saved.", "tr": "Türkçe ya da İngilizce sor, en fazla üç belgeni ekle, asistanı seç. Cevabın altındaki kaynakları açınca ilgili bölümü belgenin sayfasında işaretli görürsün. Sohbetler kaydedilir." } },
           { "title": { "en": "Regions and profile", "tr": "Bölgeler ve profil" }, "text": { "en": "Explore pilot regions on the Türkiye map. In your profile: language, theme, edit details or delete your account with all its data.", "tr": "Pilot bölgeleri Türkiye haritasında incele. Profilinde dil, tema, bilgilerini düzenleme ya da hesabını tüm verisiyle silme." } }
         ]
       },
@@ -256,10 +258,11 @@
         "label": { "en": "Web panel", "tr": "Web paneli" },
         "intro": { "en": "One panel; what you see depends on your role.", "tr": "Tek panel; ne gördüğün rolüne göre değişir." },
         "steps": [
-          { "title": { "en": "Sign in", "tr": "Giriş yap" }, "text": { "en": "Everyone uses the same form (e-mail + password or Google). Admins land on the admin overview, engineers on their farmers, farmers on their dashboard. An unknown e-mail is sent to sign-up.", "tr": "Herkes aynı formu kullanır (e-posta + şifre ya da Google). Yönetici genel bakışa, mühendis çiftçilerine, çiftçi panosuna yönlenir. Kayıtlı olmayan e-posta kayıt sayfasına yönlendirilir." } },
+          { "title": { "en": "Sign in", "tr": "Giriş yap" }, "text": { "en": "Everyone uses the same form (e-mail + password or Google). Everyone lands on the same dashboard; the cards depend on the role. An unknown e-mail is sent to sign-up.", "tr": "Herkes aynı formu kullanır (e-posta + şifre ya da Google). Herkes aynı panoya gelir; kartlar role göre değişir. Kayıtlı olmayan e-posta kayıt sayfasına yönlendirilir." } },
           { "title": { "en": "Farmer", "tr": "Çiftçi" }, "text": { "en": "The same features as the mobile app: dashboard, fields with documents, assistant with attachments, regions and profile.", "tr": "Mobil uygulamayla aynı özellikler: pano, belgeleriyle tarlalar, belge eklenebilen asistan, bölgeler ve profil." } },
           { "title": { "en": "Agricultural engineer", "tr": "Ziraat mühendisi" }, "text": { "en": "'Farmers' lists the farmers in your assigned pilot regions (no contact data). Open one to see their fields, documents and the latest soil analysis values.", "tr": "'Çiftçiler' sayfası atandığın pilot bölgelerdeki çiftçileri listeler (iletişim bilgisi olmadan). Birini açınca tarlalarını, belgelerini ve en güncel toprak analizi değerlerini görürsün." } },
-          { "title": { "en": "Administrator", "tr": "Yönetici" }, "text": { "en": "Overview with statistics and where fields are; Users: search, change roles, assign regions, create engineer accounts, delete a user with all data (including their Google record); Audit log of every sensitive action.", "tr": "İstatistikler ve arsaların bulunduğu bölgelerle genel bakış; Kullanıcılar: arama, rol değiştirme, bölge atama, mühendis hesabı açma, kullanıcıyı tüm verisiyle (Google kaydı dahil) silme; her hassas işlemin tutulduğu denetim kaydı." } },
+          { "title": { "en": "Administrator", "tr": "Yönetici" }, "text": { "en": "Users: search, change roles, assign regions, create engineer accounts, delete a user with all data. Logs: every sensitive action, with word search and filters.", "tr": "Kullanıcılar: arama, rol değiştirme, bölge atama, mühendis hesabı açma, kullanıcıyı tüm verisiyle silme. Loglar: kelime araması ve filtrelerle her hassas işlem." } },
+          { "title": { "en": "AI settings (administrator)", "tr": "Yapay zekâ ayarları (yönetici)" }, "text": { "en": "Connect model providers, create assistants, fill knowledge bases, approve documents found by the collector agents, and compare the models by speed, reliability and cost.", "tr": "Model sağlayıcılarını bağla, asistan oluştur, bilgi bankalarını doldur, veri toplayan ajanların bulduğu belgeleri onayla, modelleri hız, güvenilirlik ve maliyete göre karşılaştır." } },
           { "title": { "en": "Language and theme", "tr": "Dil ve tema" }, "text": { "en": "TR | EN and light | dark | system switches in the corner of every page.", "tr": "Her sayfanın köşesinde TR | EN ve açık | koyu | sistem anahtarları." } }
         ]
       },
@@ -269,10 +272,11 @@
         "label": { "en": "Run it locally", "tr": "Yerelde çalıştır" },
         "intro": { "en": "For developers: Docker Desktop, Node 22 and Ollama with a chat model.", "tr": "Geliştiriciler için: Docker Desktop, Node 22 ve bir sohbet modeli yüklü Ollama." },
         "steps": [
-          { "title": { "en": "Prepare", "tr": "Hazırla" }, "text": { "en": "cp .env.example .env · npm install · ollama pull qwen2.5:14b (qwen2.5:7b on smaller machines)", "tr": "cp .env.example .env · npm install · ollama pull qwen2.5:14b (küçük makinelerde qwen2.5:7b)" } },
+          { "title": { "en": "Prepare", "tr": "Hazırla" }, "text": { "en": "npm install · npm run setup (writes .env with new secrets) · ollama pull qwen2.5:7b · ollama pull embeddinggemma", "tr": "npm install · npm run setup (.env dosyasını yeni gizli anahtarlarla yazar) · ollama pull qwen2.5:7b · ollama pull embeddinggemma" } },
           { "title": { "en": "Start", "tr": "Başlat" }, "text": { "en": "npm run dev starts every service with hot reload and pre-compiles the web pages.", "tr": "npm run dev tüm servisleri sıcak yeniden yüklemeyle başlatır ve web sayfalarını önceden derler." } },
           { "title": { "en": "One service at a time", "tr": "Tek tek servisler" }, "text": { "en": "npm run backend | web | ai | mobile-web restarts only that service; :logs, :stop, :start and :shell variants exist.", "tr": "npm run backend | web | ai | mobile-web yalnızca o servisi yeniden başlatır; :logs, :stop, :start ve :shell türevleri de var." } },
-          { "title": { "en": "Mobile", "tr": "Mobil" }, "text": { "en": "cd apps/mobile · flutter run on an emulator or device.", "tr": "cd apps/mobile · emülatörde ya da cihazda flutter run." } }
+          { "title": { "en": "Mobile", "tr": "Mobil" }, "text": { "en": "cd apps/mobile · flutter run on an emulator or device.", "tr": "cd apps/mobile · emülatörde ya da cihazda flutter run." } },
+          { "title": { "en": "Move to another computer", "tr": "Başka bilgisayara taşı" }, "text": { "en": "node scripts/move.mjs export <folder> on the old one, import <folder> --yes on the new one.", "tr": "Eskisinde node scripts/move.mjs export <klasör>, yenisinde import <klasör> --yes." } }
         ]
       }
     ]
@@ -291,7 +295,7 @@
         "status": "active",
         "tasks": [
           { "status": "done", "date": "2026-10-23", "text": { "en": "Architecture and design diagrams D1–D17 (Turkish and English)", "tr": "Mimari ve tasarım diyagramları D1–D17 (Türkçe ve İngilizce)" }, "detail": { "en": "Context, containers, data pipeline, scoring formula, supply-demand model, geographic hierarchy, sign-up flow, documents, trust model, roles, screen flow, coverage loop and roadmap, drawn in Excalidraw.", "tr": "Bağlam, bileşenler, veri hattı, skor formülü, arz-talep modeli, coğrafi hiyerarşi, kayıt akışı, belgeler, güven modeli, roller, ekran akışı, kapsama döngüsü ve yol haritası; Excalidraw ile çizildi." } },
-          { "status": "done", "date": "2026-10-23", "text": { "en": "Pilot region candidates chosen: Karacabey first, Alanya second", "tr": "Pilot bölge adayları belirlendi: önce Karacabey, sonra Alanya" }, "detail": { "en": "Karacabey: open fields, a clear season and factory demand to test the market model. Alanya: greenhouse module.", "tr": "Karacabey: açık tarla, net sezon ve pazar modelini test etmek için fabrika talebi. Alanya: sera modülü." } },
+          { "status": "done", "date": "2026-10-23", "text": { "en": "Pilot regions chosen: Karacabey, Alanya and Konuralp", "tr": "Pilot bölgeler belirlendi: Karacabey, Alanya ve Konuralp" }, "detail": { "en": "Karacabey: open fields, a clear season and factory demand to test the market model. Alanya: greenhouse module. Konuralp: rice with a registered geographical indication.", "tr": "Karacabey: açık tarla, net sezon ve pazar modelini test etmek için fabrika talebi. Alanya: sera modülü. Konuralp: coğrafi işaretli pirinç." } },
           { "status": "doing", "text": { "en": "Data inventory and access: ÇKS, MGM, HKS, TÜİK", "tr": "Veri envanteri ve erişim: ÇKS, MGM, HKS, TÜİK" } },
           { "status": "todo", "text": { "en": "e-Devlet / ministry protocol talks for identity and farmer records", "tr": "Kimlik ve çiftçi kayıtları için e-Devlet / Bakanlık protokol görüşmeleri" } },
           { "status": "todo", "text": { "en": "Find 1 agricultural engineer and 3–10 pilot farmers", "tr": "1 ziraat mühendisi ve 3–10 pilot çiftçi bulmak" } },
@@ -317,6 +321,19 @@
           { "status": "done", "date": "2026-11-13", "text": { "en": "Assistant reads the farmer's documents; answers survive leaving the screen", "tr": "Asistan çiftçinin belgelerini okuyor; ekrandan çıkınca cevap kaybolmuyor" } },
           { "status": "done", "date": "2026-11-13", "text": { "en": "Live validation on every form, province/district lists, brand icons", "tr": "Her formda anlık doğrulama, il/ilçe listeleri, uygulama ikonları" } },
           { "status": "done", "date": "2026-11-14", "text": { "en": "Faster web development server (Turbopack + warm-up)", "tr": "Daha hızlı web geliştirme sunucusu (Turbopack + ön derleme)" } },
+          { "status": "done", "date": "2026-12-06", "text": { "en": "Several AI providers and assistants, RAG knowledge bases with official documents", "tr": "Birden çok yapay zekâ sağlayıcısı ve asistan, resmî belgelerle RAG bilgi bankaları" } },
+          { "status": "done", "date": "2026-12-06", "text": { "en": "Notifications in the app, in the browser and on the phone", "tr": "Uygulama içi, tarayıcı ve telefon bildirimleri" } },
+          { "status": "done", "date": "2026-12-07", "text": { "en": "Virus scanning for every upload, retries for failed processing", "tr": "Her yüklemede virüs taraması, başarısız işlemlerde yeniden deneme" } },
+          { "status": "done", "date": "2026-12-08", "text": { "en": "Weather page with 7-day forecast, soil values and frost risk (web and mobile)", "tr": "7 günlük tahmin, toprak değerleri ve don riskiyle hava durumu sayfası (web ve mobil)" } },
+          { "status": "done", "date": "2026-12-17", "text": { "en": "Assistant answers as formatted text; waiting instead of errors when a provider is busy", "tr": "Biçimli asistan cevapları; sağlayıcı yoğunken hata yerine bekleme" } },
+          { "status": "done", "date": "2026-12-30", "text": { "en": "Cited sources: the passage opens marked in the original document", "tr": "Kaynak gösterme: ilgili bölüm asıl belgede işaretli açılıyor" } },
+          { "status": "done", "date": "2026-12-30", "text": { "en": "Collector agents that find documents on websites, with an approval queue", "tr": "Web sitelerinden belge bulan ajanlar ve onay kuyruğu" } },
+          { "status": "done", "date": "2026-12-30", "text": { "en": "Usage and cost analysis of the models", "tr": "Modellerin kullanım ve maliyet analizi" } },
+          { "status": "done", "date": "2026-12-30", "text": { "en": "Word search and filters in the logs", "tr": "Loglarda kelime araması ve filtreler" } },
+          { "status": "done", "date": "2026-12-30", "text": { "en": "Portable installation with setup and move scripts", "tr": "Kurulum ve taşıma betikleriyle taşınabilir kurulum" } },
+          { "status": "done", "date": "2026-12-30", "text": { "en": "One shared dashboard for farmer, engineer and administrator", "tr": "Çiftçi, mühendis ve yönetici için tek ortak pano" } },
+          { "status": "todo", "text": { "en": "Answer quality: larger question set checked by an agricultural engineer, newest edition of a report first", "tr": "Cevap kalitesi: ziraat mühendisinin denetleyeceği daha büyük soru seti, raporların en yeni sayısına öncelik" } },
+          { "status": "todo", "text": { "en": "Test on real phones", "tr": "Gerçek telefonlarda test" } },
           { "status": "todo", "text": { "en": "Rule-based soil + climate scoring (the dashboard still shows sample data)", "tr": "Kural tabanlı toprak + iklim puanlaması (pano şu an örnek veri gösteriyor)" } },
           { "status": "todo", "text": { "en": "Simple market score and the top-3 recommendation card with 'why?'", "tr": "Basit pazar puanı ve 'neden?' açıklamalı ilk 3 öneri kartı" } },
           { "status": "todo", "text": { "en": "Soil profile card per parcel (Toprak Karnesi)", "tr": "Parsel bazlı Toprak Karnesi" } },
@@ -444,6 +461,70 @@
           { "en": "Language and theme became one-click switches (TR | EN and light | dark | system) instead of dropdowns.", "tr": "Dil ve tema, açılır menü yerine tek tıkla değişen anahtarlara dönüştü (TR | EN ve açık | koyu | sistem)." },
           { "en": "This project documentation page was published.", "tr": "Bu proje dokümantasyon sayfası yayınlandı." }
         ]
+      },
+      {
+        "date": "2026-12-06",
+        "commits": 2,
+        "title": { "en": "AI assistants, knowledge bases and notifications", "tr": "Yapay zekâ asistanları, bilgi bankaları ve bildirimler" },
+        "items": [
+          { "en": "Administrators can connect several model providers (Ollama, Claude, Gemini and OpenAI-compatible services); the keys are stored encrypted.", "tr": "Yönetici birden çok model sağlayıcısı bağlayabiliyor (Ollama, Claude, Gemini ve OpenAI uyumlu servisler); anahtarlar şifreli saklanıyor." },
+          { "en": "Assistants with their own model, instructions and knowledge bases; the user picks one in the chat.", "tr": "Kendi modeli, talimatı ve bilgi bankaları olan asistanlar; kullanıcı sohbette birini seçiyor." },
+          { "en": "RAG with pgvector: official documents are split, embedded and searched for every question; farmers can add their own documents.", "tr": "pgvector ile RAG: resmî belgeler bölünüp vektöre çevriliyor ve her soruda aranıyor; çiftçiler kendi belgelerini de ekleyebiliyor." },
+          { "en": "Notifications in the app, with optional push messages on the phone and in the browser.", "tr": "Uygulama içi bildirimler; isteğe bağlı telefon ve tarayıcı bildirimleri." }
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "commits": 5,
+        "title": { "en": "New name, virus scanning and weather", "tr": "Yeni isim, virüs taraması ve hava durumu" },
+        "items": [
+          { "en": "The project was renamed from Ekinci to Toprava, with a soil-brown theme, new icons and splash screens.", "tr": "Projenin adı Ekinci'den Toprava'ya değişti; toprak kahvesi tema, yeni ikonlar ve açılış ekranları geldi." },
+          { "en": "Every uploaded file is scanned with ClamAV before it is stored; failed processing is tried again automatically.", "tr": "Yüklenen her dosya saklanmadan önce ClamAV ile taranıyor; başarısız işlemler kendiliğinden yeniden deneniyor." },
+          { "en": "Weather page on the web with 48-hour and 7-day forecasts, soil values and frost risk; the assistant can answer questions about the forecast.", "tr": "Webde 48 saatlik ve 7 günlük tahmin, toprak değerleri ve don riski içeren hava durumu sayfası; asistan tahminle ilgili soruları cevaplıyor." },
+          { "en": "Step-by-step help for connecting a model provider.", "tr": "Model sağlayıcısı bağlamak için adım adım yardım." }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "commits": 2,
+        "title": { "en": "Weather in the mobile app", "tr": "Mobilde hava durumu" },
+        "items": [
+          { "en": "New weather tab for a field, the current location or a city, with a question to the assistant and a forecast card on the dashboard.", "tr": "Tarla, konum ya da şehir için yeni hava durumu sekmesi; asistana soru sorma ve panoda tahmin kartı." },
+          { "en": "Clearer order in the administrator menu.", "tr": "Yönetici menüsünde daha anlaşılır sıralama." }
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "commits": 3,
+        "title": { "en": "Readable answers and patience with busy models", "tr": "Okunaklı cevaplar ve yoğun modellere sabır" },
+        "items": [
+          { "en": "Answers are shown as formatted text with headings, lists, tables and code; unsafe content from a model is never executed.", "tr": "Cevaplar başlık, liste, tablo ve kodla biçimli gösteriliyor; modelden gelen güvensiz içerik asla çalıştırılmıyor." },
+          { "en": "When a provider is busy, the system waits and tries again instead of showing an error.", "tr": "Sağlayıcı yoğunken sistem hata göstermek yerine bekleyip yeniden deniyor." },
+          { "en": "Better search in Turkish documents, and OCR for PDF files whose text cannot be read.", "tr": "Türkçe belgelerde daha iyi arama; metni okunamayan PDF'ler için OCR." }
+        ]
+      },
+      {
+        "date": "2026-12-29",
+        "commits": 3,
+        "title": { "en": "OpenRouter, collector and usage data", "tr": "OpenRouter, veri toplama ve kullanım verisi" },
+        "items": [
+          { "en": "Arefa added the OpenRouter preset and the first versions of the log filters, model analysis and collector screens.", "tr": "Arefa, OpenRouter hazır ayarını ve log filtreleri, model analizi ile veri toplama ekranlarının ilk sürümlerini ekledi." },
+          { "en": "AI service: token usage of every call, a fallback when a Gemini model is busy, a reader for public websites that obeys robots.txt, and a preview that finds a passage in a document.", "tr": "Yapay zekâ servisi: her çağrının token kullanımı, Gemini modeli yoğunken yedek model, robots.txt kurallarına uyan web okuyucu ve bir bölümü belgede bulan önizleme." },
+          { "en": "Backend: sources stored with each answer, cost calculation, scheduled collector agents and log search.", "tr": "Backend: her cevapla saklanan kaynaklar, maliyet hesabı, zamanlanmış veri toplama ajanları ve log araması." }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "commits": 11,
+        "title": { "en": "Cited sources, one dashboard and a portable installation", "tr": "Kaynak gösterme, tek pano ve taşınabilir kurulum" },
+        "items": [
+          { "en": "Every answer lists its sources; one click opens the passage marked in the original document, on the web and on mobile.", "tr": "Her cevap kaynaklarını listeliyor; tek tıkla ilgili bölüm asıl belgede işaretli açılıyor, hem webde hem mobilde." },
+          { "en": "Collector agents look for new documents on chosen websites; nothing is used before an administrator approves it.", "tr": "Veri toplayan ajanlar seçilen sitelerde yeni belge arıyor; yönetici onaylamadan hiçbiri kullanılmıyor." },
+          { "en": "Cost and analysis page: calls, tokens, time, projection and a ranking rule the administrator can change.", "tr": "Maliyet ve analiz sayfası: çağrı, token, süre, tahmin ve yöneticinin değiştirebildiği sıralama kuralı." },
+          { "en": "Farmer, engineer and administrator now share one dashboard design with cards for their role; the mobile app has the same farmer cards.", "tr": "Çiftçi, mühendis ve yönetici artık aynı pano tasarımını, rolüne uygun kartlarla kullanıyor; mobil uygulamada da aynı çiftçi kartları var." },
+          { "en": "Setup and move scripts: a second installation or a new computer needs only a few commands.", "tr": "Kurulum ve taşıma betikleri: ikinci kurulum ya da yeni bilgisayar için birkaç komut yetiyor." },
+          { "en": "Test with 12 questions on 48 official documents: the assistants on Gemini Flash models gave 10 and 11 fully correct answers, the small local model (qwen2.5:7b) 3. We judged the answers ourselves; an engineer has not checked them yet.", "tr": "48 resmî belgeyle 12 soruluk test: Gemini Flash modelleriyle çalışan asistanlar 10 ve 11, küçük yerel model (qwen2.5:7b) 3 tam doğru cevap verdi. Cevapları kendimiz değerlendirdik; henüz bir mühendis denetlemedi." }
+        ]
       }
     ]
   },
@@ -473,6 +554,10 @@
         "items": [
           { "label": "Ollama", "href": "https://ollama.com" },
           { "label": "Qwen2.5", "href": "https://qwenlm.github.io/blog/qwen2.5/" },
+          { "label": "Gemini API", "href": "https://ai.google.dev/gemini-api/docs" },
+          { "label": "OpenRouter", "href": "https://openrouter.ai/docs" },
+          { "label": "robots.txt (RFC 9309)", "href": "https://www.rfc-editor.org/rfc/rfc9309" },
+          { "label": "ClamAV", "href": "https://docs.clamav.net/" },
           { "label": "Tesseract OCR", "href": "https://github.com/tesseract-ocr/tesseract" },
           { "label": "PostgreSQL", "href": "https://www.postgresql.org/docs/" },
           { "label": "pgvector", "href": "https://github.com/pgvector/pgvector" },
