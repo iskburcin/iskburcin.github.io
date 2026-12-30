@@ -160,6 +160,36 @@
       ]
     },
     {
+      "title": "Extra Trees · Wine Quality",
+      "text": {
+        "en": "Team project for the Introduction to Machine Learning course: we taught Extremely Randomized Trees to the class and used them to spot good wines from lab measurements (test F1 0.58, ROC-AUC 0.86). Includes a project website with web slides and an interactive random-cut demo.",
+        "tr": "Makine Öğrenmesine Giriş dersi takım projesi: Extra Trees (Extremely Randomized Trees) modelini sınıfa anlattık ve laboratuvar ölçümlerinden iyi şarapları ayırt etmekte kullandık (test F1 0.58, ROC-AUC 0.86). Web slaytları ve etkileşimli rastgele kesim demosu olan bir proje sitesi içerir."
+      },
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "pandas",
+        "ML",
+        {
+          "en": "Team project",
+          "tr": "Takım projesi"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Project site & slides",
+            "tr": "Proje sitesi ve slaytlar"
+          },
+          "href": "https://iskburcin.github.io/extra-trees-wine-quality/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/iskburcin/extra-trees-wine-quality"
+        }
+      ]
+    },
+    {
       "title": "Ekinci",
       "text": {
         "en": "My graduation project, advised by Abdullah Talha Kabakuş: an application for farmers. Details coming soon.",
